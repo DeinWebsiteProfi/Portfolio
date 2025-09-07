@@ -1,0 +1,2418 @@
+/* === FINAL OVERRIDES: Hero headline should be on top with small spacing === */
+.hero-section { padding-top: 16px !important; }
+.hero-content { padding-top: 0 !important; }
+.hero-text .main-title { margin-top: 0 !important; }
+.hero-text .subtitle { margin-top: 0.25rem !important; }
+
+/* === Performance: Only render what's visible and isolate heavy areas === */
+.hero-section,
+.process-section,
+.benefits-section,
+.subscription-section,
+.faq-section,
+.main-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 800px; /* reserviert ungefähre Höhe, verhindert Layout-Jumps */
+}
+
+.benefits-grid,
+.benefit-card,
+.cta-card {
+    contain: content; /* isoliert Layout/Paint */
+}
+
+/* GPU-Komposition für animierte/scrollende Elemente */
+.benefit-thumb,
+.promo-card,
+.cta-card,
+.carousel-arrow {
+    transform: translateZ(0); /* Kompositions-Layer erzeugen */
+}
+
+/* Leichtere Schatten auf kleineren Geräten für bessere Performance */
+@media (max-width: 900px) {
+    .promo-card { box-shadow: 0 10px 24px rgba(0,0,0,0.10); }
+    .benefit-card { box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .faq-cta .cta-card { box-shadow: 0 16px 32px rgba(0,0,0,0.10); }
+}
+
+/* Reduziere teuren Backdrop-Blur auf sehr kleinen Geräten */
+@media (max-width: 600px) {
+    .booking-section { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Nutzerpräferenz: reduziert Bewegung/Animationen für flüssigeres Gefühl */
+@media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; animation-duration: 0s !important; transition: none !important; }
+    .smile-bounce, .dot, .footer-anim-text { animation: none !important; }
+}
+@media (max-width: 600px) {
+    .hero-section { padding-top: 12px !important; }
+    .hero-text .main-title { margin-top: 2px !important; }
+}
+
+/* Globales Downsizing: Ab 395px wird die gesamte UI kompakter (inkl. CTA) */
+@media (max-width: 395px) {
+    :root { font-size: 15px; }
+    .container { padding: 0 12px; }
+    .hero-content { padding: 1.6rem 0.8rem; gap: 2rem; }
+    .main-title, .hero-text h1 { font-size: 2rem !important; }
+    .hero-text .subtitle { font-size: 1rem; }
+
+    /* Benefits Header */
+    .benefits-header .benefits-title { font-size: 2.2rem; }
+    .benefits-header .benefits-description { font-size: 0.98rem; margin-bottom: 2rem; }
+
+    /* Karten & Boxen */
+    .promo-card, .benefit-card, .feature-box, .faq-cta .cta-card, .pricing-card { padding: 0.9rem 1rem; border-radius: 12px; }
+    .benefit-card h3 { font-size: 1rem; }
+    .benefit-card p { font-size: 0.9rem; }
+    .benefit-thumb { height: 120px; }
+    .benefit-thumb .benefit-logo { width: 36px; height: 36px; }
+    .benefit-thumb .benefit-logo svg { width: 36px; height: 36px; }
+
+    /* CTA Überschrift kleiner */
+    .faq-cta .cta-card h3 { font-size: 1.25rem; }
+    .cta-footer .cta-form input, .cta-footer .cta-form textarea { font-size: 0.95rem; }
+
+    /* Preise/Buttons */
+    .pricing-price { font-size: 2.4rem; }
+    .btn { padding: 0.6rem 1rem; font-size: 0.9rem; }
+    .join-btn.large { padding: 10px 14px; }
+
+    /* FAQ Titel & Items */
+    .faq-title { font-size: 2.2rem; }
+    .faq-questions li { font-size: 1rem; }
+}
+@media (max-width: 600px) {
+    .start-smile-row .start-today-label {
+        display: block;
+        margin-right: 0;
+        position: absolute;
+        left: 0;
+        top: 0.1em;
+        z-index: 1003;
+        background: none;
+    }
+}
+/* Start-Today und Smileys nebeneinander */
+.start-smile-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.7em;
+    width: 100%;
+}
+.start-smile-row .start-today-label {
+    margin-right: 0.5em;
+    z-index: 1003;
+}
+/* Globaler grüner Punkt: blinkt immer (auch auf kleinen Geräten) */
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+}
+@media (max-width: 600px) {
+    .start-today-label .dot {
+        width: 10px;
+        height: 10px;
+    }
+}
+@media (max-width: 600px) {
+    .smile-bounce-grid {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 3.2em;
+        height: 3.2em;
+    }
+}
+/* Benefits-Grid: 3 Karten sichtbar, horizontal scrollen auf Desktop */
+    .benefit-card {
+        flex: 0 0 calc((100% - 2 * 1.5rem) / 3);
+        max-width: calc((100% - 2 * 1.5rem) / 3);
+        min-width: 0;
+        transition: transform 0.5s cubic-bezier(.4,0,.2,1), opacity 0.4s;
+        opacity: 1;
+    }
+
+/* Platz für fixed Header, damit Überschrift nicht verdeckt wird */
+body {
+    scroll-padding-top: 90px;
+}
+.main-title {
+    margin-top: 0.5rem; /* sehr dichter Abstand nach oben */
+}
+@media (max-width: 600px) {
+    .main-title {
+        margin-top: 0.75rem; /* kleiner Abstand auf Mobile */
+    }
+}
+/* H1-Überschrift immer sichtbar, nicht vom Header verdeckt, keine weiße Umrandung */
+.main-title {
+    font-size: 2.2rem;
+    color: #222;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.7);
+    word-break: break-word;
+    margin-top: 1.5rem; /* reduzierter Abstand nach oben */
+    background: none;
+    padding: 0.5rem 0.2rem 0.2rem 0.2rem;
+    border-radius: 0;
+    z-index: 10;
+    position: relative;
+}
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 1.3rem;
+        color: #222;
+        text-shadow: 0 2px 8px #fff, 0 1px 0 #fff;
+        padding: 0.7rem 0.2rem 0.7rem 0.2rem;
+        line-height: 1.2;
+        background: none;
+        border-radius: 0;
+        display: block;
+        margin: 0.75rem auto 0.5rem auto;
+        max-width: 98vw;
+        box-shadow: none;
+    }
+}
+
+/* Animierte Schrift für Willkommen bei DeinWebsiteProfi! */
+.footer-anim-text {
+    font-size: 1.15rem;
+    color: #764ba2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: linear-gradient(90deg, #a855f7, #ff7a8a, #6366f1, #a855f7);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* text-fill-color: transparent; */
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.footer-anim-text.animate {
+    animation: textGradientMove 2.5s linear infinite alternate, footerTextAnim 2.2s cubic-bezier(0.22,0.7,0.3,1) 0.8s both;
+    opacity: 1;
+}
+@keyframes textGradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+/* FAQ Chevron Animation */
+.faq-questions .chev {
+    display: inline-block;
+    transition: transform 0.2s cubic-bezier(.4,2,.6,1), color 0.2s;
+}
+.faq-questions .chev.open {
+    transform: rotate(180deg);
+    color: #a855f7;
+}
+/* Animationsrahmen unten links im Footer */
+/* Flex-Layout für Footer-Info und Animationsrahmen */
+.footer-flex-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 2rem;
+    width: 100%;
+}
+.footer-anim-frame {
+    min-width: 220px;
+    max-width: 340px;
+    flex: 0 0 220px;
+    margin: 0;
+}
+.footer-info-content {
+    flex: 1 1 0%;
+}
+.footer-anim-frame {
+        min-height: 90px;
+        background: rgba(255,255,255,0.18);
+        border: 3px solid;
+        border-image: linear-gradient(120deg, #6366f1 0%, #a855f7 50%, #ff7a8a 100%) 1;
+        border-radius: 22px;
+        box-shadow: 0 8px 32px rgba(99,102,241,0.10);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 1.2rem 2rem;
+        overflow: hidden;
+        z-index: 2;
+        animation: footerFrameIn 1.2s cubic-bezier(0.22,0.7,0.3,1) 0.2s both;
+}
+.footer-anim-text {
+    font-size: 1.15rem;
+    color: #764ba2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    animation: footerTextAnim 2.2s cubic-bezier(0.22,0.7,0.3,1) 0.8s both;
+}
+@keyframes footerFrameIn {
+    0% { transform: translateY(80px) scale(0.95); opacity: 0; }
+    60% { transform: translateY(-8px) scale(1.03); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes footerTextAnim {
+    0% { opacity: 0; transform: translateY(30px); }
+    60% { opacity: 1; transform: translateY(-4px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 900px) {
+    .footer-anim-frame {
+        min-height: 48px;
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+    .footer-anim-text { font-size: 0.98rem; }
+}
+@media (max-width: 600px) {
+    .footer-anim-frame {
+        border-radius: 12px 12px 0 0;
+        min-height: 36px;
+        font-size: 0.92rem;
+        padding: 0.5rem 0.7rem;
+    }
+}
+@media (max-width: 600px) {
+    .faq-questions li {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    .faq-questions .chev {
+        order: -1;
+        margin-right: 12px;
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+    .faq-questions li span.chev + div,
+    .faq-questions li span.chev + span,
+    .faq-questions li span.chev + strong {
+        margin-left: 0;
+    }
+}
+/* Reset und Basis-Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Benefits / Features Section */
+.benefits-section {
+    padding: 6rem 0;
+    background: #f6f0f2;
+}
+
+/* Subscription / Pricing Section */
+.subscription-section {
+    padding: 6rem 0 4rem;
+    background: linear-gradient(180deg, rgba(240,234,236,0.6) 0%, rgba(244,240,241,0.6) 100%);
+}
+.subscription-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+.promo-wrap {
+    position: relative;
+}
+.promo-image {
+    height: 260px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    transform: rotate(-12deg) translateX(-20px);
+}
+.promo-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 2rem 1.6rem;
+    margin-top: -60px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+}
+.promo-card .pill {
+    display: inline-block;
+    background: #000;
+    color: #ffd500;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+.promo-card h3 {
+    margin: 1rem 0 0;
+    font-size: 2.2rem;
+}
+.pricing-wrap {
+    display: flex;
+    justify-content: center;
+}
+.pricing-card {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 2.2rem;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.pricing-header {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+.pricing-price {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 1.2rem 0;
+}
+.pricing-price small { font-size: 0.9rem; font-weight: 400; opacity: 0.8; }
+.pricing-features ul { list-style: none; padding: 0; margin: 0 0 1.6rem; color: #ddd; }
+.pricing-features li { padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.04); }
+.join-btn.large {
+    display: inline-block;
+    background: linear-gradient(180deg,#ff7a00,#fb5d00);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* helper: remove underline and default link color */
+.no-underline, .cta-footer a, .footer-links a {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* prevent browser default focus ring / blue outline on click for CTAs */
+.join-btn.large:focus, .no-underline:focus, .cta-footer a:focus, .footer-links a:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.features-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.4rem;
+}
+.feature-box {
+    border: 1px dashed rgba(0,0,0,0.06);
+    background: rgba(255,255,255,0.6);
+    padding: 2rem;
+    border-radius: 14px;
+}
+.feature-box h4 { margin: 0 0 0.6rem; font-size: 1.25rem; }
+.feature-box p { margin: 0; color: #666; }
+
+@media (max-width: 900px) {
+    .subscription-grid { grid-template-columns: 1fr; }
+    .features-row { grid-template-columns: 1fr; }
+    .promo-image { height: 220px; transform: rotate(-8deg) translateX(0); }
+    .promo-card h3 { font-size: 1.6rem; }
+}
+
+.benefits-header .benefits-subheading {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #6b6b6b;
+    margin-bottom: 1rem;
+}
+
+.benefits-header .benefits-title {
+    font-size: 3.75rem;
+    line-height: 1.02;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.benefits-header .benefits-description {
+    color: #8a8a8a;
+    max-width: 760px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.benefits-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.benefits-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px; /* space for scroll */
+    padding-right: 64px; /* allow last card to scroll into view beyond container padding */
+}
+
+.benefit-card {
+    flex: 0 0 300px; /* fixed card width for sequential scroll */
+    border-radius: 14px; /* rounded corners for the whole card */
+    overflow: hidden; /* clip inner thumbnail to rounded corners */
+    background: #fff; /* subtle card background to separate from page */
+    padding: 1rem; /* inner spacing */
+    box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+/* Mobile: volle Breite für Vorteilskarten, keine Desktop-Pfeile */
+@media (max-width: 600px) {
+    .benefits-grid {
+        padding-right: 0; /* override 64px padding */
+        padding-left: 16px;
+        padding-right: 16px;
+        overflow-x: visible; /* kein seitliches Scrollen nötig */
+    }
+    .benefit-card {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+    .carousel-arrow { display: none !important; }
+}
+
+.benefit-thumb {
+    width: 100%;
+    padding-top: 100%; /* square */
+    border-radius: 0; /* thumbnail fills card edge; card provides rounding */
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    margin-bottom: 1rem;
+    position: relative; /* Added positioning rules for benefit-thumb */
+}
+
+.benefit-thumb .benefit-logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.98;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+}
+
+.benefit-thumb .benefit-logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.benefit-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    color: #7a7a7a;
+    font-size: 0.9rem;
+}
+
+.carousel-arrow {
+    background: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.carousel-arrow.disabled,
+.carousel-arrow[disabled] {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+    .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .benefits-row { flex-direction: column; }
+    /* Entfernt frühere Grid-Umschaltung, bleibt einspaltig oder mobil-spezifisch über index.html gesteuert */
+    .carousel-arrow { display: none; }
+}
+
+
+:root {
+    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --gradient-card: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --color-text: #1a1a1a;
+    --color-background: #ffffff;
+    --blur-bg: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+/* Gemeinsame Styles */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn--secondary {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--color-text);
+}
+
+.btn--secondary:hover {
+    background: rgba(99, 102, 241, 0.15);
+    transform: translateY(-1px);
+}
+
+.btn--primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+/* Header Styles */
+.main-header {
+    position: relative;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 1.25rem;
+    transition: opacity 0.2s ease;
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 2.5rem;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.hero-text {
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text h1 em {
+    font-style: italic;
+}
+
+.hero-text .subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+/* Promo Card */
+.hero-card {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.promo-card {
+    width: 400px;
+    background: var(--gradient-card);
+    border-radius: 24px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+
+
+.card-content h2 {
+    font-size: 2.5rem;
+    color: white;
+    font-weight: 700;
+}
+
+.card-content .subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: -1.5rem;
+}
+
+.pricing-btn {
+    background: white;
+    color: #1a1a1a;
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.pricing-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.booking-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    backdrop-filter: blur(8px);
+}
+
+.booking-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.booking-icon {
+    font-size: 1.5rem;
+}
+
+.booking-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-text strong {
+    color: white;
+    font-size: 0.9rem;
+}
+
+.booking-text span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+}
+
+.arrow-btn {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.arrow-btn:hover {
+    background: white;
+    color: #1a1a1a;
+    transform: translateX(2px);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Remove focus outlines */
+*:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    /* 1. Allgemeine Textzentrierung fÃ¼r Hauptbereiche */
+    .hero-text,
+    .process-header,
+    .benefits-description,
+    .feature-box,
+    .footer-info {
+        text-align: center;
+    }
+
+    /* 2. Zentrierung des Headers */
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .logo {
+        position: static; /* Entfernt die Positionierung, um Zentrierung zu erlauben */
+    }
+    
+    .navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* 3. Explizite Zentrierung der Hero-Karte */
+    .hero-card {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    /* 4. Zentrierung der "Call to Action"-Karte im FAQ-Bereich */
+    .faq-cta .cta-card {
+        text-align: center;
+    }
+
+    .cta-card .cta-avatar {
+        margin: 0 auto 1rem auto; /* Zentriert den Avatar */
+    }
+
+    /* 5. Zentrierung der Links im Footer */
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+@media (min-width: 1024px) {
+  /* Benefits grid: gleiche Kartengrößen auf Desktop */
+  .benefits-grid {
+    display: flex;
+    flex-wrap: nowrap;               /* keine Zeilenumbrüche: horizontales Layout */
+    gap: 1.5rem;
+    overflow-x: auto;                /* scroll bei mehr als 3 items */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding-bottom: 8px;
+    padding-left: 0.5rem;            /* etwas Innenabstand damit Pfeile nicht überdecken */
+    padding-right: 0.5rem;
+    scroll-snap-type: x mandatory;    /* für sauberes Snapping beim Scrollen */
+  }
+
+  /* Jede Karte nimmt 1/3 der sichtbaren Containerbreite (inkl. gap-Berechnung) */
+  .benefit-card {
+    flex: 0 0 calc((100% - 2 * 1.5rem) / 3);
+    max-width: calc((100% - 2 * 1.5rem) / 3);
+    display: flex;
+    flex-direction: column;
+    height: auto;                     /* Höhe wird durch Inhalt + Thumbnail bestimmt; falls gleich hohe Karten gewünscht, siehe unten */
+    scroll-snap-align: start;
+  }
+
+  /* Einheitliche Thumbnail-Höhe, damit visuelle Flächen gleich groß erscheinen */
+  .benefit-thumb {
+    padding-top: 0;
+    height: 180px;
+    min-height: 180px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Optional: wenn alle Karten exakt gleich hoch sein sollen, erzwinge gleiche Höhe
+     (aktivieren, falls nötig):
+  .benefit-card { height: 100%; }
+  .benefits-section .container { align-items: stretch; }
+  */
+}
+
+/* FAQ / CTA section */
+.faq-section {
+    padding: 6rem 0;
+    background: linear-gradient(180deg, rgba(246,240,242,0.9) 0%, rgba(248,244,245,0.9) 100%);
+}
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 3rem;
+    align-items: start;
+}
+.faq-title {
+    font-size: 3.5rem;
+    line-height: 1.02;
+    margin-bottom: 2rem;
+}
+.faq-questions { list-style: none; }
+.faq-questions li {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.faq-questions .chev { opacity: 0.6; }
+
+.faq-cta .cta-card {
+    background: linear-gradient(135deg,#ffb347,#ff7a8a);
+    color: white;
+    padding: 2.2rem;
+    border-radius: 18px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.12);
+    text-align: left;
+}
+.cta-card .cta-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+.cta-card h3 { font-size: 1.75rem; margin: 0 0 1rem; }
+.cta-card .btn { width: 100%; justify-content: center; padding: 0.9rem 1rem; }
+.cta-footer { margin-top: 1rem; opacity: 0.9; font-size: 0.95rem; }
+
+/* CTA footer form styles */
+.cta-footer { margin-top: 1.5rem; opacity: 0.95; font-size: 1rem; }
+.cta-footer .cta-footer-title { margin-bottom: 0.8rem; font-weight: 600; }
+.cta-footer .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    overflow: hidden; /* verhindert, dass reCAPTCHA bei sehr schmalen Screens herausragt */
+}
+/* CTA: sichere Breite/Umbrüche, kein Überlauf */
+.faq-cta, .faq-cta .cta-card { min-width: 0; }
+.faq-cta .cta-card { box-sizing: border-box; }
+.faq-cta .cta-card h3, .faq-cta .cta-card p { word-break: break-word; overflow-wrap: anywhere; hyphens: auto; }
+.cta-footer .cta-form input[type="text"],
+.cta-footer .cta-form input[type="email"],
+.cta-footer .cta-form textarea {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    font-size: 1rem;
+    color: white;
+    transition: all 0.3s ease;
+}
+.cta-footer .cta-form input::placeholder,
+.cta-footer .cta-form textarea::placeholder { color: rgba(255,255,255,0.7); }
+
+.cta-footer .cta-form input:focus,
+.cta-footer .cta-form textarea:focus {
+    outline: none;
+    border-color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+}
+.cta-footer .cta-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.cta-footer .cta-form .cta-submit {
+    /* Look & Layout */
+    background: linear-gradient(180deg, #ffffff, #f9f9f9);
+    color: #ff7a8a;
+    border: 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    /* Effects */
+    box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    cursor: pointer;
+}
+.cta-footer .cta-form .cta-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(0,0,0,0.16);
+}
+.cta-footer .cta-form .cta-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+.cta-footer .cta-form .cta-submit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35), 0 0 0 6px rgba(255,122,138,0.45);
+}
+.cta-footer .cta-form .cta-submit[disabled],
+.cta-footer .cta-form .cta-submit[aria-busy="true"] {
+    opacity: 0.8;
+    cursor: default;
+    transform: none;
+}
+.cta-footer .cta-form .cta-submit[aria-busy="true"]::after {
+    content: "";
+    width: 16px; height: 16px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    display: inline-block;
+    animation: cta-spin 0.8s linear infinite;
+}
+@keyframes cta-spin { to { transform: rotate(360deg); } }
+
+/* Accessibility helper */
+.visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+}
+
+/* Mobile: CTA-Karte zentrieren */
+@media (max-width: 600px) {
+    .faq-cta {
+        display: flex;
+        justify-content: center;
+        padding: 0; /* keine Zusatz-Padding, nutze Container-Spacing wie bei Feature-Box */
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .faq-cta .cta-card {
+        margin: 0 auto;
+        text-align: center;
+        width: 100%;
+        max-width: 100%; /* volle Containerbreite wie die Feature-Box */
+        border-radius: 14px; /* optisch näher an Feature-Box */
+        padding: 1.25rem; /* moderates Padding, wirkt nicht klobig */
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-footer .cta-form { gap: 0.5rem; }
+    .faq-cta .cta-card { max-width: 100%; }
+}
+
+/* CTA: responsiv wie die Feature-Boxen skalieren */
+@media (max-width: 980px) {
+    .faq-cta .cta-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.75rem;
+        border-radius: 14px;
+    }
+    .faq-cta .cta-card h3 { font-size: 1.6rem; }
+    .faq-cta .cta-card .cta-avatar { width: 56px; height: 56px; font-size: 1.6rem; }
+}
+
+@media (max-width: 720px) {
+    .faq-cta .cta-card { padding: 1.4rem; }
+    .faq-cta .cta-card h3 { font-size: 1.4rem; line-height: 1.25; }
+    .faq-cta .cta-card .btn { padding: 0.75rem 1rem; }
+}
+
+@media (max-width: 600px) {
+    .faq-cta .cta-card h3 { font-size: 1.35rem; }
+    .faq-cta .cta-card .cta-avatar { width: 48px; height: 48px; font-size: 1.4rem; }
+}
+
+/* Extra kleine Screens: 360px */
+@media (max-width: 360px) {
+    .faq-cta .cta-card { padding: 0.9rem 1rem; overflow: visible; }
+    .faq-cta .cta-card h3 { font-size: 1.2rem; line-height: 1.25; }
+    .faq-cta .cta-card .btn { padding: 0.65rem 0.9rem; font-size: 0.95rem; }
+    .cta-footer .g-recaptcha { transform: scale(0.86); transform-origin: left top; }
+}
+
+/* 320px und kleiner */
+@media (max-width: 320px) {
+    .faq-cta .cta-card { padding: 0.8rem 0.9rem; }
+    .faq-cta .cta-card h3 { font-size: 1.08rem; }
+    .cta-footer .g-recaptcha { transform: scale(0.8); transform-origin: left top; }
+}
+
+/* Sehr schmal (≈250–280px) */
+@media (max-width: 280px) {
+    .faq-cta .cta-card { padding: 0.7rem 0.8rem; }
+    .faq-cta .cta-card h3 { font-size: 1rem; }
+    .faq-cta .cta-card .btn { padding: 0.55rem 0.8rem; font-size: 0.9rem; }
+    .cta-footer .g-recaptcha { transform: scale(0.72); transform-origin: left top; }
+}
+
+@media (max-width: 980px) {
+    .faq-grid { grid-template-columns: 1fr; }
+    .faq-cta { order: -1; }
+    .faq-title { font-size: 2.4rem; }
+}
+
+/* Footer + Calendly inline widget */
+.main-footer {
+    padding: 4rem 0;
+    background: transparent;
+}
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    align-items: flex-start;
+}
+.footer-info p { color: #666; }
+.footer-links { display: flex; gap: 1rem; margin-top: 0.6rem; flex-wrap: wrap; }
+.footer-links a { color: #666; text-decoration: none; font-size: 0.95rem; }
+.footer-calendly { min-width: 280px; }
+
+@media (max-width: 900px) {
+    .footer-grid { flex-direction: column-reverse; }
+    .footer-calendly { width: 100%; }
+}
+
+/* Additional responsive tweaks for smaller screens */
+@media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; padding: 2.5rem 1.2rem; }
+    .hero-text h1 { font-size: 2.4rem; }
+    .hero-card { justify-content: center; }
+    .subscription-grid { grid-template-columns: 1fr; }
+    .pricing-card { max-width: 100%; }
+    .benefits-row { flex-direction: column; gap: 1.2rem; }
+    /* Kein display:grid hier – mobile Varianten werden zentral in index.html gesteuert */
+    .benefits-grid { padding-right: 0; overflow-x: visible; }
+    .benefit-card { flex: none; width: 100%; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .cta-card { margin-bottom: 1.2rem; }
+    /* process cards adjustments */
+    .process-cards { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; }
+    .card-visual { height: auto; padding: 1.2rem; min-height: 220px; }
+    .request-grid { grid-template-columns: repeat(2, auto); grid-auto-rows: minmax(40px, auto); }
+    .request-tag { white-space: normal; }
+    .pricing-display { max-width: 100%; width: 100%; }
+}
+
+.pricing-display a {
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .hero-content { padding: 2rem 0.8rem; }
+    .hero-text h1 { font-size: 1.8rem; }
+    .benefit-card { border-radius: 12px; padding: 1rem; }
+    /* hide large footer calendly widget on small screens to save space */
+    .footer-calendly .calendly-inline-widget { display: none !important; }
+    #back-to-top { right: 12px; bottom: 12px; }
+}
+
+/* Slightly lift hero content on mobile */
+@media (max-width: 600px) {
+    .hero-section { padding-top: 24px !important; }
+    .hero-content { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+}
+
+/* Header-Logo: Reveal von links nach rechts mit leichter Drehung im Uhrzeigersinn */
+@keyframes headerLogoRevealRotate {
+    0% {
+        -webkit-clip-path: inset(0 90% 0 0);
+        clip-path: inset(0 90% 0 0); /* nur ~10% links sichtbar */
+        transform: rotate(0deg);
+    }
+    50% {
+        -webkit-clip-path: inset(0 50% 0 0);
+        clip-path: inset(0 50% 0 0); /* etwa Hälfte sichtbar */
+        transform: rotate(10deg); /* im Uhrzeigersinn */
+    }
+    100% {
+        -webkit-clip-path: inset(0 0% 0 0);
+        clip-path: inset(0 0% 0 0); /* vollständig sichtbar */
+        transform: rotate(0deg);
+    }
+}
+.logo-icon {
+    animation: headerLogoRevealRotate 900ms ease-out 1;
+    transform-origin: center;
+    will-change: clip-path, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+    .logo-icon { animation: none !important; }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    outline: none !important;
+}
+
+.btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.btn--secondary {
+    background: #f8f9fa;
+    color: #333;
+}
+
+.btn--secondary:hover {
+    background: #e9ecef;
+    transform: translateY(-1px);
+}
+
+.btn--primary {
+    background: #000;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    padding-top: 40px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+/* Hero Text */
+.hero-text {
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text .subtitle {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+/* Remove focus outlines */
+*:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+ body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header - zentrierte Navigation */
+        .main-header {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Zentrierte Navigation */
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn--secondary {
+            background: transparent;
+            color: #666;
+            border: 1px solid #e1e1e1;
+        }
+
+        .btn--secondary:hover {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .btn--primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section - Erste Seite */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-top: 100px; /* Platz fÃ¼r fixed header */
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Linke Seite - Text */
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* Rechte Seite - Promocard */
+        .hero-card {
+            display: flex;
+            justify-content: center;
+        }
+
+        .promo-card {
+            position: relative;
+            width: 350px;
+            height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .promo-card:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+        }
+
+        .background-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 107, 0.8) 0%, 
+                rgba(254, 202, 87, 0.8) 25%, 
+                rgba(72, 219, 251, 0.8) 75%, 
+                rgba(255, 159, 243, 0.8) 100%);
+            z-index: 2;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+
+        .shape1 {
+            width: 120px;
+            height: 120px;
+            top: -20px;
+            right: -20px;
+            animation: float1 20s cubic-bezier(.4,0,.2,1) infinite;
+        }
+
+        .shape2 {
+            width: 80px;
+            height: 80px;
+            bottom: 20px;
+            left: -10px;
+            animation: float2 16s cubic-bezier(.4,0,.2,1) infinite;
+        }
+
+        @keyframes float1 {
+            0%   { transform: translateY(0px) rotate(0deg) scale(1,1); }
+            25%  { transform: translateY(-6px) rotate(90deg) scale(1.08,0.95); }
+            50%  { transform: translateY(-12px) rotate(180deg) scale(0.93,1.07); }
+            75%  { transform: translateY(-6px) rotate(270deg) scale(1.05,0.98); }
+            100% { transform: translateY(0px) rotate(360deg) scale(1,1); }
+        }
+
+        @keyframes float2 {
+            0%   { transform: translateY(0px) rotate(0deg) scale(1,1); }
+            25%  { transform: translateY(-4px) rotate(-90deg) scale(0.96,1.08); }
+            50%  { transform: translateY(-8px) rotate(-180deg) scale(1.09,0.92); }
+            75%  { transform: translateY(-4px) rotate(-270deg) scale(0.97,1.04); }
+            100% { transform: translateY(0px) rotate(-360deg) scale(1,1); }
+        }
+
+        /* Card Content */
+        .card-content {
+            position: relative;
+            z-index: 3;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        .start-today-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        @media (max-width: 600px) {
+            .start-today-label {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-left: auto;
+                margin-right: auto;
+                align-self: center;
+            }
+        }
+
+        
+
+        /* Additional animations and helpers */
+
+        :root {
+            --motion-fast: 240ms; /* slower micro transitions */
+            --motion: 480ms; /* gentler primary transitions */
+            --easing: cubic-bezier(.22,.9,.3,1);
+        }
+
+        /* Reveal / fade-up helper class (used by JS reveal-on-scroll) */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity var(--motion) var(--easing), transform var(--motion) var(--easing);
+        }
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Benefit card lift on hover and focus */
+        .benefit-card {
+            transition: transform var(--motion) var(--easing), box-shadow var(--motion) var(--easing);
+        }
+        .benefit-card:hover, .benefit-card:focus-within {
+            transform: translateY(-4px) scale(1.005);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        /* CTA pulse for primary actions (subtle) */
+        .btn--primary { position: relative; overflow: visible; }
+        .btn--primary.pulse::after {
+            content: '';
+            position: absolute;
+            left: 50%; top: 50%;
+            width: 110%; height: 110%;
+            transform: translate(-50%,-50%) scale(0.92);
+            border-radius: inherit;
+            background: radial-gradient(rgba(255,255,255,0.04), rgba(255,255,255,0));
+            opacity: 0; transition: opacity var(--motion-fast) ease;
+        }
+        .btn--primary.pulse:hover::after { opacity: 0.6; }
+
+        /* Floating badge / pill micro-animation */
+    .pill { display: inline-block; transform-origin: center; transition: transform var(--motion-fast) var(--easing); }
+    .pill:hover { transform: translateY(-2px) scale(1.01); }
+
+        /* Subtle shimmer for promotional panels */
+        .promo-card .shimmer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+        .promo-card .shimmer::before {
+            content: '';
+            position: absolute; left: -20%; top: -20%; width: 80%; height: 140%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(8deg);
+            animation: shimmerMove 5s linear infinite;
+            opacity: 0.35;
+        }
+        @keyframes shimmerMove { 0% { transform: translateX(-100%) rotate(8deg); } 100% { transform: translateX(100%) rotate(8deg); } }
+
+        /* Animated underline for links */
+        a[href].animated-underline { position: relative; text-decoration: none; color: inherit; }
+        a.animated-underline::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: currentColor; transition: width var(--motion) var(--easing); }
+        a.animated-underline:hover::after, a.animated-underline:focus::after { width: 100%; }
+
+        /* subtle parallax transform for large illustrations */
+        .parallax { transition: transform var(--motion) var(--easing); }
+    @media (hover: hover) and (pointer: fine) { .parallax:hover { transform: translateY(-3px) translateX(1px) scale(1.005); } }
+
+        /* small bounce for attention icons */
+    .icon-bounce { display:inline-block; animation: bounceOnce 700ms var(--easing); }
+    @keyframes bounceOnce { 0% { transform: translateY(0); } 30% { transform: translateY(-4px); } 60% { transform: translateY(0); } 100% { transform: translateY(0);} }
+
+        /* focus-visible accessible rings */
+        .focus-ring:focus { box-shadow: 0 0 0 4px rgba(102,126,234,0.16); border-radius: 8px; }
+
+        /* small entrance for FAQ card chevrons */
+        .chev { display:inline-block; transition: transform var(--motion-fast) var(--easing); }
+        .faq-questions li[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+        /* Smooth scroll snap for benefits-grid on wide screens */
+        @media (min-width: 900px) {
+            .benefits-grid { scroll-snap-type: x mandatory; }
+            .benefit-card { scroll-snap-align: start; }
+        }
+
+        /* Reduced-motion fallback: disable ongoing keyframe animations */
+        @media (prefers-reduced-motion: reduce) {
+            .promo-card .shimmer::before { animation: none; }
+            .shape1, .shape2 { animation: none; }
+            .icon-bounce { animation: none; }
+        }
+
+        .card-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-content .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-btn {
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: auto;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .booking-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 1rem;
+        }
+
+        .booking-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex: 1;
+        }
+
+        .booking-icon {
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .booking-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .booking-text strong {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .booking-text span {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .arrow-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .arrow-btn:hover {
+            background: white;
+            color: #333;
+            transform: translateX(3px);
+        }
+
+        /* Process Section - Zweite Seite */
+        .process-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, #f8f8f8, #ffffff);
+            min-height: 100vh;
+        }
+
+        .process-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .process-header h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #000;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .process-header em {
+            font-style: italic;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .process-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .process-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-visual {
+            height: 350px;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Card 1: Subscribe Styling */
+        .card-subscribe .card-visual {
+            background: linear-gradient(135deg, #ffd93d 0%, #ff6bcb 100%);
+        }
+
+        .pricing-display {
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            width: 90%;
+            max-width: 280px;
+        }
+
+        .price-tag {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 1.5rem;
+        }
+
+        .currency {
+            font-size: 1.5rem;
+            margin-right: 0.25rem;
+        }
+
+        .amount {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .period {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-left: 0.5rem;
+        }
+
+        .price-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .checkmark {
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .join-btn {
+            width: 100%;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .join-btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* Card 2: Request Styling */
+        .card-request .card-visual {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .request-grid {
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .request-tag {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 0.75rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .request-tag:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        .accent-tag {
+            background: #1a1a1a !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .smile-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Card 3: Receive Styling */
+        .card-receive .card-visual {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .devices-showcase {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            transform: rotate(-5deg);
+        }
+
+        .device {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .device.phone {
+            width: 150px;
+            height: 280px;
+            transform: rotate(5deg);
+        }
+
+        .device.tablet {
+            width: 200px;
+            height: 150px;
+            transform: rotate(-3deg);
+        }
+
+        .screen {
+            padding: 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-logo {
+            font-size: 1.5rem;
+        }
+
+        .app-title {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .product-card {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 0.75rem;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #ffd93d, #ff6bcb);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        .product-name {
+            color: #666;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .dashboard-header {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .stat-card {
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 6px;
+        }
+
+        /* Card Info */
+        .card-info h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-info p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+    
+            .logo {
+                position: static;
+            }
+    
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+                padding-top: 0rem;
+            }
+    
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+    
+            .promo-card {
+                width: 100%;
+                max-width: 350px;
+                transform: none;
+            }
+    
+            .navigation {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .process-header h2 {
+                font-size: 2.5rem;
+            }
+    
+            .process-cards {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+    
+            .card-visual {
+                height: 300px;
+            }
+
+            .request-grid {
+                grid-template-columns: repeat(2, auto);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .process-header h2 {
+                font-size: 2rem;
+            }
+            
+            .process-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Verbesserte mobile Ansicht fÃ¼r die Prozess-Karten */
+@media (max-width: 900px) {
+    .process-card .card-visual {
+        /* Erlaubt dem Container, mit dem Inhalt zu wachsen */
+        height: auto;
+        min-height: 280px; /* Stellt eine MindesthÃ¶he sicher */
+        padding: 1.5rem;   /* FÃ¼gt etwas Innenabstand hinzu */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pricing-display {
+        /* Stellt sicher, dass die Preiskarte nicht Ã¼berlÃ¤uft */
+        width: 100%;
+        max-width: 320px;
+        padding: 1.5rem;
+    }
+
+    .request-grid {
+        /* Sorgt fÃ¼r ein besseres Layout der Tags auf kleinen Bildschirmen */
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .devices-showcase {
+        /* Entfernt die Rotation und zentriert die Elemente */
+        transform: none; /* Wichtig: Entfernt die Drehung */
+        flex-direction: column; /* Stapelt die GerÃ¤te vertikal */
+        gap: 1rem;
+    }
+
+    .device.phone, .device.tablet {
+        /* Setzt die Rotation der einzelnen GerÃ¤te zurÃ¼ck */
+        transform: none;
+    }
+}
+
+/* Remove default blue outline for joined anchor-buttons, keep an accessible focus style */
+.join-btn:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* User request: no focus 'stich' (outline/blue ring) generally on buttons/links */
+a:focus, button:focus, .btn:focus, a:active, button:active, .btn:active,
+.start-today-btn:focus, .pricing-btn:focus, .join-btn:focus, .carousel-arrow:focus,
+.no-underline:focus, .cta-footer a:focus, .footer-links a:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Ensure anchors styled as buttons don't show UA borders or backgrounds */
+.pricing-display, .pricing-display a.join-btn {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none !important;
+    background-clip: padding-box;
+}
+
+.pricing-display a.join-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    background: #ff6b6b !important;
+    color: #fff !important;
+}
+
+/* Extra protection: remove any accidental borders from pseudo elements */
+.join-btn::before, .join-btn::after, .pricing-btn::before, .pricing-btn::after { content: none !important; }
+
+/* Ersetze die bestehenden benefit-thumb Styles mit diesen farbenfroheren Varianten */
+
+.benefit-card:nth-child(1) .benefit-thumb {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 25%, #ffa8a8 50%, #ff6b6b 100%);
+  box-shadow: 0 15px 35px rgba(255, 107, 107, 0.3);
+}
+
+.benefit-card:nth-child(2) .benefit-thumb {
+  background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 25%, #096a5d 50%, #4ecdc4 100%);
+  box-shadow: 0 15px 35px rgba(78, 205, 196, 0.3);
+}
+
+.benefit-card:nth-child(3) .benefit-thumb {
+  background: linear-gradient(135deg, #ffd93d 0%, #ff6bcb 25%, #c44569 50%, #ffd93d 100%);
+  box-shadow: 0 15px 35px rgba(255, 217, 61, 0.3);
+}
+
+.benefit-card:nth-child(4) .benefit-thumb {
+  background: linear-gradient(135deg, #a8e6cf 0%, #7fcdcd 25%, #74a9cf 50%, #a8e6cf 100%);
+  box-shadow: 0 15px 35px rgba(168, 230, 207, 0.3);
+}
+
+.benefit-card:nth-child(5) .benefit-thumb {
+  background: linear-gradient(135deg, #fa7671 0%, #ffa8a8 25%, #ffb347 50%, #fa7671 100%);
+  box-shadow: 0 15px 35px rgba(250, 118, 113, 0.3);
+}
+
+.benefit-card:nth-child(6) .benefit-thumb {
+  background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 25%, #fd79a8 50%, #6c5ce7 100%);
+  box-shadow: 0 15px 35px rgba(108, 92, 231, 0.3);
+}
+
+/* Alternative leuchtende Farben fÃ¼r noch mehr Vielfalt */
+.benefit-card:nth-child(7) .benefit-thumb {
+  background: linear-gradient(135deg, #00cec9 0%, #55efc4 25%, #81ecec 50%, #00cec9 100%);
+  box-shadow: 0 15px 35px rgba(0, 206, 201, 0.3);
+}
+
+.benefit-card:nth-child(8) .benefit-thumb {
+  background: linear-gradient(135deg, #e17055 0%, #fdcb6e 25%, #f39c12 50%, #e17055 100%);
+  box-shadow: 0 15px 35px rgba(225, 112, 85, 0.3);
+}
+
+/* Hover-Effekt fÃ¼r alle Karten */
+.benefit-card:hover .benefit-thumb {
+  transform: translateY(-3px) scale(1.02);
+  transition: all 0.3s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+/* Shimmer-Effekt fÃ¼r besonders dynamische Wirkung */
+.benefit-thumb::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* 1. Globale Regel, um horizontales Scrollen für die gesamte Seite zu unterbinden */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* 2. Korrektur des ".benefits-grid"-Containers, der für horizontales Scrollen ausgelegt war */
+/* === FINAL: CTA verkleinern ≤395px (überschreibt frühere Regeln) === */
+@media (max-width: 395px) {
+    .faq-cta .cta-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0.8rem 0.9rem !important;
+        border-radius: 12px !important;
+    }
+    .faq-cta .cta-card h3 { font-size: 1.18rem !important; line-height: 1.25 !important; }
+    .faq-cta .cta-card .btn { padding: 0.6rem 0.9rem !important; font-size: 0.95rem !important; }
+}
+
+/* CTA noch kompakter ≤340px */
+@media (max-width: 340px) {
+    .container { padding: 0 8px !important; }
+    .faq-cta .cta-card { padding: 0.62rem 0.72rem !important; border-radius: 10px !important; }
+    .faq-cta .cta-card h3 { font-size: 1.1rem !important; }
+    .faq-cta .cta-card .cta-avatar { width: 38px !important; height: 38px !important; font-size: 1.1rem !important; }
+    .faq-cta .cta-card .btn { padding: 0.5rem 0.8rem !important; font-size: 0.9rem !important; }
+    .cta-footer .cta-form input, .cta-footer .cta-form textarea { font-size: 0.9rem !important; padding: 0.55rem 0.7rem !important; }
+}
+
+/* CTA: fluides Skalieren ohne harte Breakpoints (wirkt zusätzlich) */
+.faq-cta .cta-card {
+    padding: clamp(0.6rem, 3.8vw, 2.2rem) !important;
+    border-radius: clamp(10px, 3vw, 18px) !important;
+}
+.faq-cta .cta-card h3 {
+    font-size: clamp(1rem, 5.2vw, 1.75rem) !important;
+    line-height: 1.25 !important;
+}
+.faq-cta .cta-card .cta-avatar {
+    width: clamp(36px, 12vw, 64px) !important;
+    height: clamp(36px, 12vw, 64px) !important;
+    font-size: clamp(1rem, 4.5vw, 1.8rem) !important;
+}
+.faq-cta .cta-card .btn {
+    padding: clamp(0.5rem, 2.8vw, 0.9rem) clamp(0.8rem, 4vw, 1.2rem) !important;
+    font-size: clamp(0.9rem, 3.6vw, 1rem) !important;
+}
+.cta-footer .cta-form input,
+.cta-footer .cta-form textarea {
+    font-size: clamp(0.9rem, 3.4vw, 1rem) !important;
+}
+.benefits-grid {
+    /* Ändern von Flexbox zu einem responsiven Grid, das automatisch umbricht */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    
+    /* Entfernen aller Eigenschaften, die für das horizontale Scrollen verantwortlich waren */
+    overflow-x: visible; /* Wichtig: von 'auto' auf 'visible' oder 'hidden' setzen */
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: auto;
+    padding-right: 0; /* Wichtigen Abstand entfernen */
+}
+
+/* 3. Anpassung der Benefit-Karten, damit sie sich dem neuen Grid anpassen */
+.benefit-card {
+    /* Die feste Breite wird entfernt, damit die Karte flexibel ist */
+    flex: 1 1 auto;
+}
+
+/* 4. Die Pfeile für das Karussell sind nun überflüssig und werden auf allen Geräten ausgeblendet */
+.carousel-arrow {
+    display: none;
+}
+
+/* FIX: FAQ – Text verschwindet am Rand (mobile) */
+@media (max-width: 640px) {
+  .faq-questions li {
+    /* Chevron + Text + Antwort sollen sauber umbrechen */
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    /* kleine Innenabstände gegen Randabschneiden */
+    padding-left: 4px;
+    padding-right: 4px;
+    /* lange Wörter/URLs umbrechen */
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .faq-questions .chev {
+    /* Chevron fix links, nicht schrumpfen */
+    order: -1;
+    margin-right: 10px;
+    margin-left: 0;
+    flex: 0 0 auto;
+  }
+  .faq-questions .faq-answer {
+    /* Antwort immer in neuer Zeile, volle Breite */
+    width: 100%;
+  }
+}
+
+/* FIX: Footer – Inhalt verschwindet am Rand (mobile) */
+@media (max-width: 720px) {
+  .footer-flex-wrap {
+    /* statt nebeneinander -> untereinander */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .footer-anim-frame {
+    /* darf auf Bildschirmbreite schrumpfen */
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0; /* override der festen min-width */
+  }
+  .footer-info-content {
+    width: 100%;
+  }
+  .footer-grid {
+    /* etwas Innenabstand, damit nichts am Displayrand klebt/clippt */
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Zusätzliche Absicherung für sehr kleine Geräte */
+@media (max-width: 480px) {
+  .faq-questions { padding-left: 2px; padding-right: 2px; }
+  .footer-links { word-break: break-word; overflow-wrap: anywhere; }
+}
+
+.smile-bounce-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.18em 0.18em;
+    position: absolute;
+    top: 1.2em;
+    right: 1.2em;
+    z-index: 1002;
+    width: 3.6em;
+    height: 3.6em;
+    align-items: center;
+    justify-items: center;
+}
+
+.smile-bounce {
+  font-size: 2.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: smile-bounce 1.2s cubic-bezier(.4,0,.2,1) infinite;
+  animation-delay: calc(var(--i) * 0.22s);
+  will-change: transform;
+  color: #222;
+  background: #fff;
+  border-radius: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  box-shadow: 0 2px 8px #fff, 0 1px 0 #fff;
+  z-index: 1003;
+  margin: 0;
+}
+
+@keyframes smile-bounce {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-0.22em) scale(1.08); }
+  60% { transform: translateY(0.08em) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}

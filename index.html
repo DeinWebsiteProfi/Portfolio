@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="CtgvYVOen-accvrmMfZ8haiwQdrOjMG6n5wkEz8GfDM" />
+    <title>DeinWebsiteProfi - Abonnement Modell</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Calendly widget styles (replace URL in data-url below) -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link
+      href="https://assets.calendly.com/assets/external/widget.css"
+      rel="stylesheet"
+    />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" defer></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+      function onSubmit(token) {
+        document.getElementById("g-recaptcha-response-cta").value = token;
+        document.getElementById("cta-email-form").submit();
+      }
+</script>
+    <!-- ADDED: kleine responsive fixes & overrides -->
+  <style>
+      /* Screenreader only, visuell komplett ausblenden */
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      /* --- MOBILE: Mitgliedsvorteile Karussell --- */
+      @media (max-width: 600px) {
+        .benefits-row {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .benefits-grid {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          max-width: 100%;
+          min-height: 180px;
+          overflow: visible;
+        }
+        .benefit-card {
+          min-width: 100%;
+          max-width: 100%;
+          opacity: 0;
+          transform: scale(0.96);
+          transition: opacity 0.35s, transform 0.35s;
+          display: none;
+        }
+        .benefit-card.show {
+          display: flex;
+          opacity: 1;
+          transform: scale(1);
+        }
+        .benefits-nav-btn {
+          display: inline-flex;
+        }
+      }
+      @media (min-width: 601px) {
+        .benefits-nav-btn {
+          display: none !important;
+        }
+      }
+      .benefits-nav-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: #e5e7eb;
+        color: #333;
+        font-size: 1.4rem;
+        margin: 0 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .benefits-nav-btn:active {
+        background: #d1d5db;
+      }
+      /* Prevent whole-page horizontal overflow while allowing inner carousels to scroll */
+      html, body { max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
+      *, *::before, *::after { box-sizing: inherit; }
+
+      /* Make images & svgs responsive */
+      img, svg { max-width: 100%; height: auto; display: block; }
+
+      /* Ensure Calendly widget doesn't force a minimum width on small screens */
+      .calendly-inline-widget { min-width: 0 !important; width: 100% !important; max-width: 100%; height: 700px; }
+
+      /* benefits grid: scroll only on large screens (keine globale Scrollregel) */
+      /* (Auf kleinen Geräten bleibt das standardmäßige Grid/Layout erhalten.) */
+
+      /* Make sure big layout wrappers never exceed viewport width */
+      .hero-content, .process-container, .subscription-grid, .container { max-width: 100%; width: 100%; }
+
+      /* small helper: visible focus for accessible tap targets */
+      a, button { -webkit-tap-highlight-color: rgba(0,0,0,0.08); }
+
+      /* Responsive Calendly heights to avoid very tall iframes on small screens */
+      @media (max-width: 800px) {
+        .calendly-inline-widget { height: 560px !important; }
+      }
+      @media (max-width: 480px) {
+        .calendly-inline-widget { height: 420px !important; }
+        .footer-grid { padding-left: 12px; padding-right: 12px; }
+        .footer-calendly { margin-top: 12px; }
+      }
+
+  /* --- NEW: enable horizontal scroll for benefits on non-mobile screens --- */
+  @media (min-width: 601px) {
+        .benefits-grid {
+          display: flex !important;           /* starker Override gegen evtl. grid-Regeln */
+          flex-wrap: nowrap !important;       /* keine Zeilenumbrüche */
+          gap: 18px;
+          align-items: stretch;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scroll-snap-type: x mandatory;
+          padding-bottom: 8px; /* Platz für sichtbares Scrollen */
+        }
+        .benefits-grid .benefit-card {
+          min-width: 300px;   /* jede Karte bekommt eine Lesbare Breite */
+          flex: 0 0 auto;
+          scroll-snap-align: start;
+        }
+        .benefits-grid article { white-space: normal; }
+
+        /* positioniere prev/next Buttons und zeige sie nur auf großen Bildschirmen */
+        .benefits-row { position: relative; }
+        .carousel-arrow {
+          display: flex;
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 60;
+          width: 44px;
+          height: 44px;
+          border-radius: 8px;
+          border: none;
+          background: rgba(255,255,255,0.95);
+          color: #111;
+          box-shadow: 0 6px 18px rgba(16,24,40,0.12);
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          font-size: 20px;
+          line-height: 1;
+        }
+        .carousel-prev { left: 12px; }
+        .carousel-next { right: 12px; }
+
+        /* etwas Abstand, damit die Buttons nicht das Grid überdecken */
+        .benefits-row { padding-left: 8px; padding-right: 8px; }
+  .benefits-grid { padding-left: 56px; padding-right: 56px; }
+      }
+
+  /* hide arrows on small screens (mobile only) */
+  @media (max-width: 600px) {
+        .carousel-arrow { display: none !important; }
+      }
+
+      /* Auf großen Geräten: exakt 3 Karten pro Viewport-Breite */
+      @media (min-width: 1024px) {
+        .benefits-grid .benefit-card {
+          min-width: 0; /* min-width-Override */
+          flex: 0 0 calc((100% - 2 * 18px) / 3); /* genau 3 Spalten inkl. Gap */
+          max-width: calc((100% - 2 * 18px) / 3);
+        }
+      }
+
+      /* Ensure benefit thumbnails and cards have consistent sizing */
+      .benefits-grid .benefit-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+        min-height: 220px; /* gleiche Grundhöhe für Karten */
+      }
+      .benefit-thumb {
+        height: 140px;                 /* einheitliche Thumbnail-Höhe */
+        background-size: cover;        /* Bild skaliert passend */
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .benefit-thumb .benefit-logo { 
+        width: 56px; 
+        height: 56px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+      }
+      .benefit-thumb svg { width: 40px; height: 40px; }
+
+      .benefit-card h3 { margin: 14px 16px 6px; font-size: 1.05rem; }
+      .benefit-card p  { margin: 0 16px 18px; color: #555; font-size: 0.95rem; flex: 1 0 auto; }
+
+      /* Buttons: make anchors clearly interactive and accessible */
+      a.join-btn { display: inline-flex; align-items:center; gap:8px; text-decoration:none; }
+      .start-today-btn, .pricing-btn, .join-btn { cursor: pointer; }
+
+      /* Ensure arrow link looks and behaves like a button for screen readers */
+      .arrow-btn { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:8px; background:transparent; border:none; }
+
+      /* Footer-Text Animation: erscheint erst beim Sichtbarwerden */
+      .footer-anim-frame { overflow: hidden; }
+      .footer-anim-text {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        will-change: opacity, transform;
+      }
+      .footer-anim-text.animate {
+        opacity: 1;
+        transform: translateY(0);
+      }
+  /* CTA Flash messages */
+  .cta-flash { margin: 10px 0; padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; }
+  .cta-flash.success { background:#ecfdf5; color:#065f46; border:1px solid #10b98133; }
+  .cta-flash.error { background:#fef2f2; color:#991b1b; border:1px solid #ef444433; }
+    </style>
+  </head>
+  <body>
+    <!-- Fixed Header -->
+    <!-- Fixed Header -->
+    <header class="main-header">
+      <div class="header-content">
+        <a href="/" class="logo">
+          <svg
+            class="logo-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 18 C 12 6, 20 6, 28 18"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+          DeinWebsiteProfi
+        </a>
+
+        <nav class="navigation">
+          <a href="https://dashboard.stripe.com/login?locale=de-DE" class="btn btn--secondary" target="_blank" rel="noopener">Login</a>
+          <a href="#booking" class="btn btn--secondary" aria-label="Telefon">
+            <!-- nicer filled phone icon -->
+            <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
+              <path d="M21 16.5a16 16 0 0 1-7.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+              <path d="M17.6 12.6a11 11 0 0 1-5.2-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+              <path d="M3.6 2.6l4 2.2a1 1 0 0 1 .6.9v3.1a1 1 0 0 1-.8.98l-1.6.4a12 12 0 0 0 5.7 5.7l.4-1.6a1 1 0 0 1 .98-.8h3.1a1 1 0 0 1 .95.66l2.2 4a1 1 0 0 1-.23 1.12l-2 2a2 2 0 0 1-2.32.3 20 20 0 0 1-15.1-15.1 2 2 0 0 1 .3-2.32l2-2a1 1 0 0 1 1.12-.23z" fill="currentColor" fill-opacity="0.95" />
+            </svg>
+            Buche einen Anruf
+          </a>
+          <a href="#pricing" class="btn btn--primary">Siehe Preise</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section (Erste Seite) -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <!-- LINKS: Text -->
+          <div class="hero-text">
+            <h1 class="main-title">Trete WebsiteProfi bei</h1>
+            <p class="subtitle">Ein Abonnement, sie alle zu beherrschen.</p>
+          </div>
+
+          <!-- RECHTS: Karte mit Abstand -->
+          <div class="hero-card">
+            <div class="promo-card">
+              <div class="background-gradient">
+                <div class="shape shape1"></div>
+                <div class="shape shape2"></div>
+              </div>
+
+              <div class="card-content">
+                <div class="start-smile-row">
+                  <span class="start-today-label"><span class="dot"></span>Starte heute</span>
+                  <span class="smile-bounce-grid">
+                    <span class="smile-bounce" style="--i:0">😊</span>
+                    <span class="smile-bounce" style="--i:1">😃</span>
+                    <span class="smile-bounce" style="--i:2">😁</span>
+                    <span class="smile-bounce" style="--i:3">😎</span>
+                  </span>
+                </div>
+                <br />
+                <h2>Alles in einer Lösung</h2>
+                <p class="subtitle">Dein Web-Abo ohne Limits.</p>
+                <a href="#pricing" class="pricing-btn">Siehe Preise</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <!-- Process Section (Zweite Seite) -->
+    <style>
+      /* 2x2 Grid für Anfrage-Icons */
+      .request-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 12px;
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+        min-height: 100px;
+        justify-items: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .request-tag {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 90px;
+        min-height: 38px;
+        background: #f3f4f6;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-shadow: 0 2px 8px rgba(16,24,40,0.06);
+        opacity: 0;
+        transform: scale(0.95);
+        transition: opacity 0.35s, transform 0.35s;
+      }
+      .request-tag.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+    </style>
+    <script>
+      // 2x2-Block-Rotation für Anfrage-Icons (fix: erst nach DOMContentLoaded ausführen)
+      document.addEventListener('DOMContentLoaded', function() {
+        var grid = document.querySelector('.request-grid');
+        if (!grid) return;
+        var allTags = Array.from(grid.querySelectorAll('.request-tag'));
+        var blockSize = 4; // 2x2
+        var interval = 2000;
+        if (allTags.length === 0) return;
+        // Wenn weniger als 4 Tags, einfach alle anzeigen
+        if (allTags.length <= blockSize) {
+          allTags.forEach(function(tag) { tag.classList.add('show'); });
+          return;
+        }
+        // Alle Tags aus dem Grid entfernen (werden dynamisch eingefügt)
+        allTags.forEach(function(tag) { grid.removeChild(tag); });
+        var current = 0;
+        function showBlock(idx) {
+          while (grid.firstChild) grid.removeChild(grid.firstChild);
+          for (var i = 0; i < blockSize; i++) {
+            var tag = allTags[(idx + i) % allTags.length].cloneNode(true);
+            tag.classList.add('show');
+            grid.appendChild(tag);
+          }
+        }
+        showBlock(current);
+        setInterval(function() {
+          current = (current + blockSize) % allTags.length;
+          showBlock(current);
+        }, interval);
+      });
+    </script>
+      <section class="process-section">
+        <div class="process-container">
+          <div class="process-header">
+            <h2>
+              So wie Web <em>eigentlich</em><br />von Anfang an hätte sein
+              sollen
+            </h2>
+          </div>
+
+          <div class="process-cards">
+            <!-- Schritt 1: Abonnieren -->
+            <div class="process-card card-subscribe">
+              <div class="card-visual">
+                <div class="pricing-display">
+                  <div class="price-tag">
+                    <span class="amount">49</span>
+                    <span class="currency">€</span>
+                    <span class="period">/Monat</span>
+                  </div>
+                  <div class="price-features">
+                    <div class="feature-item">
+                      <span class="checkmark">✓</span> Eine Anfrage gleichzeitig
+                    </div>
+                    <div class="feature-item">
+                      <span class="checkmark">✓</span> Unbegrenzte Anfragen
+                    </div>
+                    <div class="feature-item">
+                      <span class="checkmark">✓</span> Durchschn. 1 Woche
+                      Lieferzeit
+                    </div>
+                    <div class="feature-item">
+                      <span class="checkmark">✓</span> Unbegrenzte Revisionen
+                    </div>
+                    <div class="feature-item">
+                      <span class="checkmark">✓</span> jQuery-Entwicklung
+                    </div>
+                  </div>
+                  <!-- flattened anchor (button-in-a removed) for better mobile behavior -->
+                  <a class="join-btn" href="https://buy.stripe.com/9B6aEXe5D7WjgLM60R5kk01" target="_blank" rel="noopener" role="button" aria-label="Heute beitreten">
+                    <span>😊</span> Heute beitreten
+                  </a>
+                </div>
+              </div>
+              <div class="card-info">
+                <h3>Abonnieren</h3>
+                <p>
+                  Abonniere einen Plan und fordere so viele Seiten an, wie du
+                  möchtest.
+                </p>
+              </div>
+            </div>
+
+            <!-- Schritt 2: Anfragen -->
+            <div class="process-card card-request">
+              <div class="card-visual">
+                <div class="request-grid">
+                  <div class="request-tag">Web-Seiten</div>
+                  <div class="request-tag">Logos</div>
+                  <div class="request-tag">Icons</div>
+                  <div class="request-tag accent-tag"><span class="smile-icon">😊</span></div>
+                  <div class="request-tag">jQuery</div>
+                  <div class="request-tag">CSS</div>
+                  <div class="request-tag">UI/UX</div>
+                </div>
+              </div>
+              <div class="card-info">
+                <h3>Anfragen</h3>
+                <p>
+                  Fordere alles an, was du möchtest, Webseiten bis zu
+                  Logos.
+                </p>
+              </div>
+            </div>
+
+            <!-- Schritt 3: Erhalten -->
+            <div class="process-card card-receive">
+              <div class="card-visual">
+                <div class="devices-showcase">
+                  <div class="device phone">
+                    <div class="screen">
+                      <div class="app-header">
+                        <div class="app-logo">✨</div>
+                        <div class="app-title">Web Unlock</div>
+                      </div>
+                      <div class="app-content">
+                        <div class="product-card">
+                          <div class="product-image"></div>
+                          <div class="product-info">
+                            <span class="product-name">Luxux Serum</span>
+                            <span class="product-price">49€</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="device tablet">
+                    <div class="screen">
+                      <div class="dashboard-header">Dashboard</div>
+                      <div class="stats-grid">
+                        <div class="stat-card"></div>
+                        <div class="stat-card"></div>
+                        <div class="stat-card"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-info">
+                <h3>Erhalten</h3>
+                <p>
+                  Erhalte dein Design innerhalb von sieben Werktagen im
+                  Durchschnitt.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="benefits-section">
+  <div class="benefits-container container">
+          <div class="benefits-header" style="text-align: center">
+            <div class="benefits-subheading">MITGLIEDSVORTEILE</div>
+            <h2 class="benefits-title">
+              Es ist <span class="highlight">"du wirst niemals zurück"</span> Gefühl
+            </h2>
+            <p class="benefits-description">
+              Vergiss unzuverlässige 
+              Freelancer und kostspielige Agenturen
+               – bei uns erhältst du für eine feste
+                monatliche Gebühr professionelle
+                Webseiten, schneller geliefert, als
+                du es dir woanders vorstellen kannst.
+            </p>
+          </div>
+
+          <div class="benefits-row">
+            <button type="button" class="carousel-arrow carousel-prev" aria-label="previous">‹</button>
+            <button type="button" class="benefits-nav-btn benefits-prev" aria-label="vorheriger Vorteil">‹</button>
+            <div class="benefits-grid">
+              <article class="benefit-card">
+                <div class="benefit-thumb" style="background-image: linear-gradient(135deg,#4f46e5,#06b6d4);">
+                  <div class="benefit-logo" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M2 12l4 1 1 4 9-9-4-1-1-4L2 12z" fill="#fff" fill-opacity="0.95" />
+                      <path d="M14 4l6 6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>Schnelle Lieferung</h3>
+                <p>Durchschnittliche Lieferzeit: 7 Tage – damit Projekte nicht warten müssen.</p>
+              </article>
+              <article class="benefit-card">
+                <div class="benefit-thumb" style="background-image: linear-gradient(135deg,#059669,#10b981);">
+                  <div class="benefit-logo" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2v20" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M5 7c1-2 4-3 7-3s6 1 7 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+                      <circle cx="12" cy="12" r="3" fill="#fff" fill-opacity="0.95" />
+                    </svg>
+                  </div>
+                </div>
+                <h3>Unbegrenzte Anfragen</h3>
+                <p>Stell so viele Anfragen, wie du brauchst – wir liefern kontinuierlich ohne versteckte Limits.</p>
+              </article>
+              <article class="benefit-card">
+                <div class="benefit-thumb" style="background-image: linear-gradient(135deg,#f97316,#fb7185);">
+                  <div class="benefit-logo" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2a4 4 0 00-4 4v3a4 4 0 004 4 4 4 0 004-4V6a4 4 0 00-4-4z" fill="#fff" fill-opacity="0.95"/>
+                      <path d="M6 20v-2a4 4 0 014-4h4a4 4 0 014 4v2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>Persönlicher Ansprechpartner</h3>
+                <p>Ein fester Entwickler, der deine Marke kennt – für schnellere Abstimmungen und konsistente Arbeit.</p>
+              </article>
+              <article class="benefit-card">
+                <div class="benefit-thumb" style="background-image: linear-gradient(135deg,#7c3aed,#ec4899);">
+                  <div class="benefit-logo" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 21l18-9L3 3v7l12 2-12 2v7z" fill="#fff" fill-opacity="0.95"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>Pixelperfektes Design</h3>
+                <p>Von Icons bis Webseiten — Designs mit Liebe zum Detail und klarer Markenführung.</p>
+              </article>
+              <article class="benefit-card">
+                <div class="benefit-thumb" style="background-image: linear-gradient(135deg,#0ea5e9,#06b6d4);">
+                  <div class="benefit-logo" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="4" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.4" fill-opacity="0"/>
+                      <path d="M8 10h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>jQuery &amp; Entwicklung</h3>
+                <p>jQuery Seiten — sauber umgesetzt, bereit zum Start und suchmaschinenfreundlich.</p>
+              </article>
+            </div>
+            <button type="button" class="carousel-arrow carousel-next" aria-label="next">›</button>
+            <button type="button" class="benefits-nav-btn benefits-next" aria-label="nächster Vorteil">›</button>
+          </div>
+        </div>
+      </section>
+
+    <script>
+      // Mitgliedsvorteile: Exakt zwei Varianten
+      // - Mobile (<=600px): 1 Karte sichtbar, Navigation über .benefits-prev/.benefits-next Buttons
+      // - Ab 601px: horizontales Scrollen per Pfeile (.carousel-prev/.carousel-next) eine Karte pro Klick
+      (function() {
+        function qs(sel){ return document.querySelector(sel); }
+        function qsa(sel){ return Array.from(document.querySelectorAll(sel)); }
+        var grid = qs('.benefits-grid');
+        if (!grid) return;
+        var cards = qsa('.benefit-card');
+        var mobPrev = qs('.benefits-prev');
+        var mobNext = qs('.benefits-next');
+        var deskPrev = qs('.carousel-prev');
+        var deskNext = qs('.carousel-next');
+
+        function isMobile(){ return window.matchMedia('(max-width: 600px)').matches; }
+
+        // Mobile State
+        var current = 0;
+        function showMobile(idx){
+          cards.forEach(function(card){ card.classList.remove('show'); card.style.display = 'none'; });
+          if (cards.length) {
+            var card = cards[idx % cards.length];
+            card.classList.add('show');
+            card.style.display = 'flex';
+          }
+        }
+
+        function attachMobile(){
+          if (mobPrev) mobPrev.style.display = 'inline-flex';
+          if (mobNext) mobNext.style.display = 'inline-flex';
+          if (deskPrev) deskPrev.style.display = 'none';
+          if (deskNext) deskNext.style.display = 'none';
+          showMobile(current);
+        }
+
+        function detachMobile(){
+          if (mobPrev) mobPrev.style.display = 'none';
+          if (mobNext) mobNext.style.display = 'none';
+          // Zeige alle Karten wieder im Grid (Desktop übernimmt Scroll)
+          cards.forEach(function(card){ card.classList.add('show'); card.style.display = 'flex'; });
+        }
+
+  // Desktop Scroll eine Karte pro Klick
+        function cardWidth(){
+          var el = grid.querySelector('.benefit-card');
+          if (!el) return 300;
+          var cs = getComputedStyle(el);
+          var mr = parseFloat(cs.marginRight) || 0;
+          return Math.round(el.offsetWidth + mr);
+        }
+        function maxScroll(){ return Math.max(0, grid.scrollWidth - grid.clientWidth); }
+        function scrollByDir(dir){
+          var w = cardWidth();
+          var currentLeft = grid.scrollLeft;
+          var target = currentLeft + dir * w;
+          var ms = maxScroll();
+          if (dir > 0) {
+            if (currentLeft >= ms - 1) { grid.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+            if (target > ms) target = ms;
+          } else {
+            if (currentLeft <= 1) { grid.scrollTo({ left: ms, behavior: 'smooth' }); return; }
+            if (target < 0) target = 0;
+          }
+          grid.scrollTo({ left: target, behavior: 'smooth' });
+        }
+
+        function attachDesktop(){
+          if (deskPrev) deskPrev.style.display = 'flex';
+          if (deskNext) deskNext.style.display = 'flex';
+          if (mobPrev) mobPrev.style.display = 'none';
+          if (mobNext) mobNext.style.display = 'none';
+        }
+
+        // Wire up controls once
+        if (mobPrev && mobNext){
+          mobPrev.addEventListener('click', function(){ current = (current - 1 + cards.length) % cards.length; showMobile(current); });
+          mobNext.addEventListener('click', function(){ current = (current + 1) % cards.length; showMobile(current); });
+        }
+        if (deskPrev && deskNext){
+          deskPrev.addEventListener('click', function(e){ e.preventDefault(); scrollByDir(-1); });
+          deskNext.addEventListener('click', function(e){ e.preventDefault(); scrollByDir(1); });
+        }
+
+        function applyMode(){
+          if (isMobile()) attachMobile(); else detachMobile(), attachDesktop();
+        }
+
+        // initial & on resize
+        applyMode();
+        // Debounced Resize
+        (function(){
+          var rto;
+          window.addEventListener('resize', function(){
+            clearTimeout(rto);
+            rto = setTimeout(applyMode, 150);
+          });
+        })();
+      })();
+    </script>
+
+  <!-- Subscription / Pricing Section -->
+  <section id="pricing" class="subscription-section">
+        <div class="container subscription-grid">
+          <div class="promo-wrap">
+            <div class="promo-card">
+              <div class="shimmer"></div>
+              <span class="pill">Starte heute</span>
+              <h3>Betrete Website Profi</h3>
+            </div>
+          </div>
+
+          <div class="pricing-wrap">
+            <div class="pricing-card">
+              <div class="pricing-header">Monatsabo</div>
+              <div class="pricing-price">49€ <small>/Monat</small></div>
+              <div class="pricing-features">
+                <ul>
+                  <li>Eine Anfrage gleichzeitig</li>
+                  <li>Im Durchschnitt warten Sie 7 Tage</li>
+                  <li>jQuery Entwicklung</li>
+                </ul>
+              </div>
+              <a href="https://buy.stripe.com/9B6aEXe5D7WjgLM60R5kk01" class="join-btn large">Betrete heute</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container features-row">
+            <div class="feature-box">
+                <h4>Unbegrenzte Anfragen</h4>
+                <p>Stell so viele Anfragen, wie du möchtest. Wir liefern kontinuierlich.</p>
+            </div>
+          <div class="feature-box">
+            <h4>Versuche eine Woche</h4>
+            <p>
+            Wenn du es nach einer Woche nicht magst, bekommst du 80% zurück, ohne Fragen zu stellen.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAQ / CTA Section -->
+    <section class="faq-section">
+      <div class="container faq-grid">
+        <div class="faq-list">
+          <h2 class="faq-title"><em>F</em>AQ</h2>
+          <ul class="faq-questions">
+            <li tabindex="0" aria-expanded="false">
+              Wie schnell bekomme ich meine Webseite? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">In der Regel liefere ich die ersten Entwurf innerhalb von 48 Stunden. Die Fertigstellung ganzer Seiten hängt vom Umfang ab und liegt meist zwischen 5–10 Arbeitstagen. Größere Projekte besprechen wir im Kick-off und geben eine genaue Zeitplanung.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Wie funktioniert das Onboarding? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Nach der Buchung führen wir ein kurzes Kick-off (Video-Call oder Formular) durch, und sammeln Zugänge. Anschließend erstellt dein Entwickler den ersten Entwurf und startet die Umsetzung.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Wer ist der Entwickler? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Das Team besteht aus einem Anfänger-Entwickler. Je nach Bedarf arbeitet Ibrahim für UI sowie Web-Entwicklung an deinem Projekt.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Gibt es ein Limit, wie viele Anfragen ich stellen kann? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Du kannst so viele Anfragen erstellen, wie du möchtest. Die gleichzeitige Bearbeitung ist je nach Plan begrenzt (z. B. eine Anfrage gleichzeitig). Wenn du mehrere parallele Slots brauchst, bieten wir größere Pläne an.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Wie funktioniert die jQuery-Entwicklung <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Wir setzen das finale Design in VSCode um und liefern eine lauffähige Seite. Optional übernehmen wir Hosting, SEO‑Basics und das Live‑Deployment.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Wie stelle ich Anfragen? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Anfragen erstellst du über unser Call im Footer oder über unsere E-Mail Adresse. Bitte fülle Briefing, Ziel und gewünschte Assets aus – Bilder und Texte kannst du direkt hochladen oder Links senden.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Was, wenn mir das Design nicht gefällt? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Ich biete unbegrenzte Revisionen innerhalb des jeweiligen Requests. Beschreibe konkret, was geändert werden soll; falls trotzdem keine Lösung gefunden wird, dann kümmere ich mich um eine faire Vereinbarung oder Alternativen.</div>
+            </li>
+
+            <li tabindex="0" aria-expanded="false">
+              Gibt es Anfragen, die ihr nicht unterstützt? <span class="chev">▾</span>
+              <div class="faq-answer" style="display:none;color:#666;margin-top:0.6rem;">Wir unterstützen keine rechtswidrigen Inhalte oder Projekte, die spezielle Backend‑Programmierung weit über JQuery hinaus erfordern. Für komplexe Software‑Entwicklung empfehlen wir eine separate Beratung.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ANCHOR für mobiles Scrollziel -->
+        <aside id="faq-cta" class="faq-cta">
+          <div class="cta-card">
+            <div class="cta-avatar">😊</div>
+            <h3>Buche ein 15 minütiges Gespräch</h3>
+            <!-- Popup opens Calendly; replace the URL with your calendly scheduling link -->
+            <a
+              href="#"
+              class="btn btn--primary"
+              onclick="Calendly.initPopupWidget({url: 'https://calendly.com/doganhaciibrahim293/30min'}); return false;"
+              >Buche einen Anruf</a
+            >
+            <div class="cta-footer">
+                <div class="cta-footer-title">Doch lieber E-Mail?</div>
+                <form class="cta-form" id="cta-email-form" action="/submit-form" method="POST">
+                  <label class="visually-hidden" for="cf-name">Name</label>
+                  <input id="cf-name" type="text" name="name" placeholder="Name" required>
+                    <label class="visually-hidden" for="cf-email">E-Mail</label>
+                    <input id="cf-email" type="email" name="email" placeholder="E-Mail" required>
+
+                    <label class="visually-hidden" for="cf-message">Nachricht</label>
+                    <textarea id="cf-message" name="message" placeholder="Kurze Nachricht (optional)" rows="4"></textarea>
+                    <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response-cta">
+                    <div id="recaptcha-invisible" style="display:none;"></div>
+                    <button class="g-recaptcha"
+                      data-sitekey="6LeObMErAAAAAGIR9j7uv9K9miAntHXSqyI3Goeb" 
+                      data-callback='onSubmit' 
+                      data-action='submit'>Senden</button>
+                </form>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Footer with Calendly inline widget -->
+    <footer class="main-footer">
+  <div id="booking" class="container footer-grid">
+    <div class="footer-info">
+      <div class="footer-flex-wrap">
+        <div class="footer-anim-frame">
+          <span class="footer-anim-text">Willkommen bei DeinWebsiteProfi!</span>
+        </div>
+        <div class="footer-info-content">
+          <p>Wir machen professionelle Webseiten einfach, schnell und bezahlbar. Persönlicher Service, monatlich kündbar.</p>
+          <ul style="list-style:none;padding:0;margin:1.2rem 0 0 0;display:flex;gap:1.2rem;"></ul>
+          <nav class="footer-links" style="margin-top:1.2rem;">
+            <a href="recht.html#agb">Nutzungsbedingungen</a>
+            <a href="recht.html#datenschutz">Datenschutzerklärung</a>
+            <a href="recht.html#impressum">Impressum</a>
+          </nav>
+          <div style="margin-top:1.2rem;font-size:0.95rem;color:#888;">&copy; 2025 DeinWebsiteProfi. Alle Rechte vorbehalten.</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Animation für den Footer-Text (nur wenn sichtbar)
+      document.addEventListener('DOMContentLoaded', function () {
+        var animText = document.querySelector('.footer-anim-text');
+        if (!animText) return;
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animText.classList.add('animate');
+              } else {
+                animText.classList.remove('animate');
+              }
+            });
+          }, { threshold: 0.2 });
+          observer.observe(animText);
+        } else {
+          function checkVisible() {
+            var r = animText.getBoundingClientRect();
+            var h = window.innerHeight || document.documentElement.clientHeight;
+            if (r.top < h * 0.8 && r.bottom > 0) {
+              animText.classList.add('animate');
+            } else {
+              animText.classList.remove('animate');
+            }
+          }
+          checkVisible();
+          window.addEventListener('scroll', checkVisible, { passive: true });
+          window.addEventListener('resize', checkVisible, { passive: true });
+        }
+      });
+    </script>
+    <script>
+      // FAQ-Accordion Interaktivität für aktuelle Struktur
+      $(function() {
+        $('.faq-questions li').css('cursor', 'pointer');
+        $('.faq-questions li').on('click', function(e) {
+          // Nur öffnen, wenn auf Frage oder Chevron geklickt
+          if (!$(e.target).hasClass('chev') && !$(e.target).is('li')) return;
+          var $answer = $(this).children('.faq-answer');
+          if ($answer.length) {
+            // Alle anderen Antworten schließen
+            $('.faq-questions .faq-answer').not($answer).slideUp(180);
+            $answer.slideToggle(220);
+            // Chevron drehen
+            $('.faq-questions .chev').not($(this).find('.chev')).removeClass('open');
+            $(this).find('.chev').toggleClass('open');
+          }
+        });
+      });
+    </script>
+    <script>
+      // Zeige Rückmeldungen (Success/Errors) aus Server-Redirects in der CTA
+      (function(){
+        var params = new URLSearchParams(window.location.search || '');
+        var status = params.get('form');
+        if (!status) return;
+        var box = document.querySelector('#faq-cta .cta-footer');
+        if (!box) return;
+        var msg = '';
+        var type = 'error';
+        if (status === 'success') { msg = 'Danke! Deine Nachricht wurde gesendet.'; type = 'success'; }
+        else if (status === 'recaptcha_error') { msg = 'reCAPTCHA-Überprüfung fehlgeschlagen. Bitte versuche es erneut.'; }
+        else if (status === 'send_error') { msg = 'Versand fehlgeschlagen. Bitte später erneut versuchen.'; }
+        else { return; }
+        var div = document.createElement('div');
+        div.className = 'cta-flash ' + type;
+        div.textContent = msg;
+        box.insertBefore(div, box.firstChild);
+        setTimeout(function(){ if (div && div.parentNode) div.parentNode.removeChild(div); }, 8000);
+      })();
+    </script>
+    <!-- ADD: smarter scroll for "Siehe Preise" + Top-Scroll bei Rückkehr -->
+    <script>
+      (function () {
+        function scrollToPricingCard() {
+          var card = document.querySelector('#pricing .pricing-card');
+          if (!card) return;
+          var header = document.querySelector('.main-header');
+          var headerH = header ? header.offsetHeight : 0;
+          var rect = card.getBoundingClientRect();
+          var absoluteTop = window.pageYOffset + rect.top;
+          var vH = window.innerHeight || document.documentElement.clientHeight;
+          var cH = rect.height;
+          // Karte möglichst vollständig zeigen: zentrieren (falls kleiner als Viewport), sonst knapp unterm Header
+          var top;
+          if (cH < vH) {
+            top = absoluteTop - ((vH - cH) / 2);
+          } else {
+            top = absoluteTop - headerH - 12;
+          }
+          top = Math.max(0, top - (headerH * 0.25)); // minimale Sicherheitsmarge ggü. Header
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+
+        // Alle "Siehe Preise"-Links abfangen
+        document.querySelectorAll('a[href="#pricing"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            scrollToPricingCard();
+          }, { passive: false });
+        });
+
+        // Bei Back/Forward-Rückkehr und gesetztem Flag nach oben scrollen (ohne Anker zu überschreiben)
+        window.addEventListener('pageshow', function (e) {
+          var navEntries = (performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+          var isBF = navEntries[0] && navEntries[0].type === 'back_forward';
+          var forceTop = false;
+          try {
+            forceTop = sessionStorage.getItem('returnToTop') === '1';
+            if (forceTop) sessionStorage.removeItem('returnToTop');
+          } catch (err) {}
+          if ((forceTop || isBF || e.persisted) && !location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+          }
+        });
+      })();
+    </script>
+
+    <!-- --- "Buche einen Anruf"-Button scrollt zur FAQ-CTA (kein Calendly Popup) --- -->
+    <script>
+      (function () {
+        var btn = document.querySelector('.navigation a[href="#booking"]');
+        if (!btn) return;
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          // Scrolle immer zur FAQ-CTA-Karte
+          var target = document.getElementById('faq-cta') || document.getElementById('booking');
+          if (target) {
+            var header = document.querySelector('.main-header');
+            var headerH = header ? header.offsetHeight : 0;
+            var rect = target.getBoundingClientRect();
+            var absoluteTop = window.pageYOffset + rect.top;
+            var top = absoluteTop - headerH - 16;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          }
+          return false;
+        }, { passive: false });
+      })();
+    </script>
+  </body>
+</html>
